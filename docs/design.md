@@ -212,10 +212,11 @@ Resolved:
 - Candle drag: reuse `candle.js` with GSAP Draggable + InertiaPlugin.
 - PurgeCSS: no JS-toggled classes; stage and pin styles are inline via `gsap.set`; ember/vignette elements exist in markup.
 - `$secondary` conflict (muted gray vs glass surface): gray wins; no cards on the page.
+- Candle: full 3D candle + stand with DOM proxy for drag (planned).
+- Depth maps: confirm location/naming (`public/depth/<photo-name>.webp` proposed).
+- Beat 1 also gets depth parallax (maps will exist).
+- three.js version and keep additive sprite.
+- Real `width`/`height` for images..
 
-Open (decide before Tier 3 build):
-- Candle: full 3D candle + stand with DOM proxy for drag (planned) vs flame/embers/glow only over the DOM candle.
-- Depth maps: confirm location/naming (`public/depth/<photo-name>.webp` proposed); confirm polarity once the first map is seen.
-- Whether beat 1 and the beat 4 panels also get depth parallax (maps will exist).
-- three.js version pin and whether to add postprocessing bloom (extra weight, better flame) or keep additive sprite.
-- Real `width`/`height` for images; AVIF conversion pass.
+Open:
+- add postprocessing bloom (extra weight, better flame) if needed

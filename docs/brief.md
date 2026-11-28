@@ -51,10 +51,7 @@
 
 ## 4. Open Items
 
-- Tier 3 open decisions listed in `docs/design.md` §11 (full 3D candle vs flame-only, bloom, depth parallax on beats 1 and 4).
-- Depth map naming/location and polarity to confirm; update image `src` extensions in `index.astro`.
 - Phase 7 gates re-run after Tier 3 build.
-- `docs/brief.md` format follows the previous version; `_shared/brief-protocol.md` was not available to check it.
 
 ---
 
