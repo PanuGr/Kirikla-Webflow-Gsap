@@ -141,6 +141,11 @@ Rules for both:
 - Last beat (6) has no 3D and no motion. Candle scene is paused and the canvas hidden by then.
 - Canvas is `aria-hidden="true"`, `pointer-events: none` (drag input stays on the DOM proxy). All story text stays real HTML.
 
+**Fix pass (visibility).** The first Tier 3 build was technically running but looked identical to Tier 2:
+- Scroll alone moved the camera ~2–9% of the frame, so the depth effect was imperceptible. The parallax now also follows the pointer (`±0.12` units, eased at `0.06`/frame, mouse only), and the plane margin grew to `1.3` so the pointer offset never reveals an edge.
+- The candle rendered as a flat cream box on a flat brass "I": the `LatheGeometry` profile was ordered top-down (inward normals) and only ambient light was present. Profile is now bottom-up, with a directional key light over the ambient; the point light still does the ignition.
+- Beat 5 no longer uses a photo behind the candle (it showed a second, already-lit candle). The section is a CSS light pool (`.scene-candle`); the 3D candle is the only candle, the DOM candle remains the no-WebGL fallback.
+
 ---
 
 ### 8. Adaptations (Required)

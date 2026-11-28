@@ -4,10 +4,10 @@
 
 | Metric | Value |
 | --- | --- |
-| **Last Completed Phase** | Phase 6 — Build (Tier 2 complete, with extras on beats 1, 2, 3, 5) |
-| **Current Project Mode** | Upgrading to Tier 3 — docs updated, 3D not yet built |
-| **Last Active Model** | Claude Sonnet 5.5 |
-| **Phase 7 Gates** | Need re-run. Earlier "all pass" predates the Tier 2 rework (beat 3 years, split text, vignette, embers) and was not re-verified with build/check. |
+| **Last Completed Phase** | Phase 6 — Build (Tier 3: GL parallax + 3D candle) |
+| **Current Project Mode** | Tier 3 built, verified in the browser, then a visibility fix pass (pointer parallax, candle normals/lighting, no photo behind the candle) |
+| **Last Active Model** | Claude Sonnet 5.5 / DeepSeek V4.1 Flash |
+| **Phase 7 Gates** | `npm run check` 0 errors / 0 warnings; `npm run build` passes (single >500 kB chunk warning from three.js). |
 
 ---
 
@@ -39,13 +39,13 @@
 - [x] `src/lib/cinematic.js` — **Built** (beats 1–4)
 - [x] `src/lib/candle.js` — **Built** (DOM candle; to become fallback + drag proxy)
 - [x] `astro.config.mjs` — **Built**
-- [ ] `src/lib/gl/shared.js` — **Planned**
-- [ ] `src/lib/gl/parallax.js` — **Planned**
-- [ ] `src/lib/gl/candle3d.js` — **Planned**
-- [ ] `src/lib/gl/index.js` — **Planned**
-- [ ] `three` in `package.json` — **Planned**
-- Removed: `reveal.js`, `parallax.js`, `tilt3d.js`, `public/circle-*.svg`
-- Pending user actions: copy built files into repo; replace guessed image `width`/`height`; compress images; run `npm run check` and `npm run build`
+- [x] `src/lib/gl/shared.js` — **Built**
+- [x] `src/lib/gl/parallax.js` — **Built** (scroll progress + pointer offset)
+- [x] `src/lib/gl/candle3d.js` — **Built** (bottom-up lathe, key light, point-light ignition)
+- [x] `src/lib/gl/index.js` — **Built** (IntersectionObserver + dynamic import)
+- [x] `three` in `package.json` — **Installed**
+- Removed: `reveal.js`, `parallax.js`, `tilt3d.js`, `public/circle-*.svg`; beat 5 no longer uses a photo
+- Open: `public/beat5-candle-lit.webp` and its depth map are now unused (kept as source assets)
 
 ---
 

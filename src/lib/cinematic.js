@@ -55,6 +55,7 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference) and (min-width: 7
     const items = gsap.utils.toArray('li', list);
     const line = turn.querySelector('.turn-line');
     const n = items.length;
+    const glCanvas = turn.querySelector('.gl-canvas');
 
     // Overlay the years in one grid cell; one visible at a time.
     gsap.set(list, { display: 'grid' });
@@ -63,7 +64,10 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference) and (min-width: 7
 
     const tl = gsap.timeline({
       defaults: { ease: 'site' },
-      scrollTrigger: { trigger: turn, start: 'top top', end: `+=${n * 100}%`, pin: true, scrub: true },
+      scrollTrigger: {
+        trigger: turn, start: 'top top', end: `+=${n * 100}%`, pin: true, scrub: true,
+        onUpdate: (self) => glCanvas?.style.setProperty('--p', self.progress), // drives the 3D camera
+      },
     });
 
     tl.to(line, { scaleX: 1, duration: n, ease: 'none' }, 0)
