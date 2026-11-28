@@ -2,156 +2,126 @@
 @import "bootstrap/scss/bootstrap";
 @import "animations";
 @import "base";
+@import "buttons";
+@import "hero";
+
+:root {
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --dur-ui: 500ms;
+  --dur-color: 700ms;
+  --dur-media: 1800ms;
+
+  --shadow-feature: 0 4px 24px rgba(0, 0, 0, .3), inset 0 0 0 1px rgba(244, 237, 224, .06);
+  --scrim: linear-gradient(rgba(8, 17, 31, .7), rgba(8, 17, 31, .3));
+  --grade: sepia(.15) contrast(1.1) brightness(.9) hue-rotate(-10deg) saturate(.85);
+  --line: rgba(244, 237, 224, .12);
+  --grain-opacity: .025;
+  --fs-display: clamp(3rem, 9vw, 8rem);
+}
+
+// Other selectors
+.container-wide {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+}
 
 .max-w-prose {
   max-width: 65ch;
 }
 
-.max-w-content {
-  max-width: 900px;
-  margin-inline: auto;
+.grade {
+  filter: grayscale(1) var(--grade);
 }
 
-.divider {
-  width: 120px;
+.label {
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .25em;
+}
+
+.rule {
+  display: inline-block;
+  width: 2.5rem;
   height: 1px;
-  background-color: shade-color($primary, 30%);
-  margin-inline: auto;
+  margin-right: 1rem;
+  vertical-align: middle;
+  background: $primary;
 }
 
-// Surfaces: Light-shaft oculus overlay
-@keyframes light-shaft {
-
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-
-  50% {
-    transform: translateX(-50%);
-  }
+.em-gold {
+  font-style: italic;
+  color: $primary;
 }
 
-.hero {
-  z-index: 1;
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--headings);
+  font-size: 4.5rem;
+  line-height: .8;
+  padding-right: .5rem;
+}
 
-  &::before {
-    content: "";
-    position: absolute;
+// Paper grain
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+// Gridlines — desktop only
+.gridlines {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .gridlines {
+    display: block;
+    position: fixed;
     inset: 0;
-    width: 200%;
-    z-index: -1;
-    background: linear-gradient(135deg, rgba($body-bg, 0.9) 0%, rgba($primary, 0.2) 50%, rgba($body-bg, 0.9) 100%);
-    animation: light-shaft 15s infinite ease-in-out;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--line), var(--line)) 10% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--line), var(--line)) 36.66% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--line), var(--line)) 63.33% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--line), var(--line)) 90% 0 / 1px 100% no-repeat;
   }
 }
 
-.hero-bg {
-  position: absolute;
-  inset: -30%; // extra space for parallax scrub
-  width: 160%; // compensate inset for object-fit cover
-  height: 160%;
-  object-fit: cover;
-  object-position: center;
-  z-index: -3;
+// Beat 3 — the turn
+.turn-line {
+  width: 100%;
+  max-width: 32rem;
+  height: 1px;
+  margin-block: 1.5rem;
+  background: $primary;
 }
 
-.hero-overlay {
+.turn-wash {
   position: absolute;
   inset: 0;
-  background: rgba($body-bg, 0.5);
-  z-index: -3;
+  opacity: 0;
   pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle at 70% 30%, rgba($primary, .35), transparent 60%);
 }
 
-// Ambient drift — slow idle movement before user scrolls (same technique as light-shaft)
-@keyframes hero-drift {
-
-  0%,
-  100% {
-    transform: scale(1) translate(0, 0);
-  }
-
-  50% {
-    transform: scale(1.03) translate(-0.5%, 0.3%);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-bg {
-    animation: hero-drift 25s infinite ease-in-out;
-  }
-}
-
-.hero-arch {
-  position: absolute;
-  bottom: -20%;
-  left: 0;
+// Beat 4 — brotherhood
+.img-editorial {
   width: 100%;
-  height: 80%;
-  background: linear-gradient(to top, rgba($body-bg, 1) 10%, rgba($body-bg, 0) 100%);
-  z-index: -2;
-  pointer-events: none;
-}
-.native-parallax {
-  will-change: transform;
+  height: auto;
+  max-height: 70svh;
+  object-fit: cover;
+  box-shadow: var(--shadow-feature);
+  filter: var(--grade);
 }
 
-// Surfaces: Section Header Halos
-h2[data-reveal-halo] {
-  position: relative;
-  display: inline-block;
-  --halo-opacity: 0; // GSAP transition hook
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 200%;
-    height: 150%;
-    background: radial-gradient(circle, rgba($primary, 0.08) 0%, transparent 65%);
-    z-index: -1;
-    opacity: var(--halo-opacity);
-    pointer-events: none;
-    border-radius: 100%;
-  }
-}
-
-// Stat callout blocks — large gold numeral + small caption
-.stat-block {
-  .scramble-text {
-    display: block;
-    font-family: var(--headings);
-    font-weight: $headings-font-weight;
-  }
-
-  small {
-    display: block;
-    opacity: 0.75;
-  }
-}
-
-// 3D perspective container for card tilt
-.perspective-parent {
-  perspective: 800px;
-}
-
-// Surfaces:
-.stained-glass {
-  background-color: rgba($secondary, 0.4);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba($primary, 0.2);
-}
-
-.gold-glass {
-  background-color: rgba($primary, 0.04);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba($primary, 0.2) !important;
-}
-
-// Signature moment
+// Beat 5 — signature candle
 .candle-game {
   user-select: none;
 }
@@ -283,8 +253,25 @@ h2[data-reveal-halo] {
   pointer-events: none;
 }
 
-.cs-done {
-  font-size: 0.85rem;
+.candle-vignette {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 60%, transparent 0, black 55%);
+}
+
+.cs-ember {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffd700;
+  box-shadow: 0 0 6px 1px rgba(255, 165, 0, .8);
+  opacity: 0;
+  pointer-events: none;
 }
 
 // Back to top
@@ -295,4 +282,5 @@ h2[data-reveal-halo] {
   visibility: hidden;
   width: 44px;
   height: 44px;
+  padding: 0;
 }

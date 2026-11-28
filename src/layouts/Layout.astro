@@ -33,11 +33,13 @@ import { ArrowUp } from "@lucide/astro";
       content="The only Orthodox men's monastery in Estonia. A living place of prayer, work, and monastic community, rooted in the tradition of Mount Athos."
     />
     <Font cssVariable="--headings" />
+    <Font cssVariable="--body" />
   </head>
   <body>
-    <a href="#main-content" class="visually-hidden-focusable"
-      >Skip to main content</a
-    >
+    <a href="#main-content" class="visually-hidden-focusable">
+      Skip to main content
+    </a>
+    <div class="gridlines" aria-hidden="true"></div>
     <a
       href="#"
       id="back-to-top"
@@ -48,30 +50,26 @@ import { ArrowUp } from "@lucide/astro";
     </a>
     <slot />
     <script>
-      const buttonUp = document.querySelector("#back-to-top");
-
-      window.onscroll = function (e) {
-        if (window.scrollY > 600) {
-          buttonUp.style.visibility = "visible";
-        } else {
-          buttonUp.style.visibility = "hidden";
-        }
-      };
+      const buttonUp = document.querySelector<HTMLElement>("#back-to-top");
+      window.onscroll = () => {
+        // @ts-expect-error
+        buttonUp.style.visibility = window.scrollY > 600 ? "visible" : "hidden";
+      }; // @ts-expect-error
       buttonUp.onclick = () => window.scrollTo(0, 0);
 
-      const donateBtn = document.querySelector("#donate-btn");
-      const donateDialog = document.querySelector("#donate-dialog");
+      const donateBtn = document.querySelector<HTMLElement>("#donate-btn");
+      const donateDialog =
+        document.querySelector<HTMLDialogElement>("#donate-dialog");
+      // @ts-expect-error
       donateBtn?.addEventListener("click", () => donateDialog.showModal());
+      // @ts-expect-error
       donateDialog
         ?.querySelector("[data-close-dialog]")
         .addEventListener("click", () => donateDialog.close());
-      
-        donateDialog?.addEventListener("click", (e) => {
+      donateDialog?.addEventListener("click", (e) => {
         if (e.target === donateDialog) donateDialog.close();
       });
-      import "../lib/reveal.js";
-      import "../lib/parallax.js";
-      import "../lib/tilt3d.js";
+      import "../lib/cinematic.js";
       import "../lib/candle.js";
     </script>
   </body>

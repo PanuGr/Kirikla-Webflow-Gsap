@@ -1,83 +1,34 @@
-[data-reveal] {
-  will-change: opacity, transform;
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(2rem); }
+  to   { opacity: 1; transform: none; }
 }
 
-.btn {
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-  position: relative;
-  z-index: 1;
+@keyframes drift-in {
+  from { opacity: 0; transform: scale(1.04); }
+  to   { opacity: 1; transform: scale(1); }
 }
 
-.btn::before {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  border: 1px solid rgba($primary, 0.6);
-  border-radius: inherit;
-  opacity: 0;
-  transform: scale(1.05);
-  transition: all 0.4s ease-out;
-  pointer-events: none;
-  z-index: -1;
+@keyframes pan {
+  from { transform: scale(1.05) translateX(-2%); }
+  to   { transform: scale(1.15) translateX(2%); }
 }
 
-.btn:hover::before {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* Interactions: Cards */
-.stained-glass,
-.gold-glass {
-  transition: transform 0.4s ease-out, box-shadow 0.4s ease-out;
-  will-change: transform, box-shadow;
-  transform-style: preserve-3d;
-}
-
-.stained-glass:hover,
-.gold-glass:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgba($primary, 0.15);
-}
-
-/* Interactions: Card Title Underline */
-.card-title {
-  position: relative;
-  display: inline-flex;
-  /* or inline-block to shrink wrap */
-}
-
-.card-title::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background-color: $primary;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.4s ease-out;
-}
-
-.stained-glass:hover .card-title::after,
-.gold-glass:hover .card-title::after {
-  transform: scaleX(1);
-}
-
-/* Interactions: Donate Pulse */
-@keyframes candle-pulse {
-
-  0%,
-  100% {
-    box-shadow: 0 0 15px rgba($primary, 0.2);
+// Visible by default; motion is an enhancement only.
+@media (prefers-reduced-motion: no-preference) {
+  .hero-bg {
+    animation: drift-in 2.4s var(--ease) both;
   }
 
-  50% {
-    box-shadow: 0 0 30px rgba($primary, 0.5);
-  }
-}
+  @supports (animation-timeline: view()) {
+    .scroll-animate {
+      animation: fade-in-up var(--dur-ui) var(--ease) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
 
-.pulse-btn {
-  animation: candle-pulse 4s infinite ease-in-out;
+    .pan {
+      animation: pan linear both;
+      animation-timeline: view();
+    }
+  }
 }
