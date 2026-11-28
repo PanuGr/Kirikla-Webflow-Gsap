@@ -9,7 +9,7 @@ export default defineConfig({
       name: "Playfair Display",
       cssVariable: "--headings",
       provider: fontProviders.google(),
-      weights: [300, 400],
+      weights: [400, 500],
       styles: ["normal", "italic"],
     },
     {

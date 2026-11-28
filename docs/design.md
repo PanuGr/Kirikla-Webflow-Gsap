@@ -78,7 +78,7 @@ Emotion: **reverence**. Base palette stays navy/cream/gold; preset tokens overri
 | Token | Value |
 |-------|-------|
 | body font | **Inter 400** (replaces Verdana) |
-| heading font | **Playfair Display 400** (300 for contrast, italic for emphasis) — replaces Fraunces |
+| heading font | **Playfair Display 500** (400 for contrast, italic for emphasis) — replaces Fraunces |
 | `--fs-display` | `clamp(3rem, 9vw, 8rem)` |
 | hero line-height | `.9`, tight tracking (`letter-spacing: -0.02em`) |
 | section headlines (h2) | `clamp(2.5rem, 6vw, 4.5rem)` |
