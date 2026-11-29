@@ -30,7 +30,6 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
 // Beat 2 — headline words rise as the beat enters.
 gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   const h2 = document.querySelector('#absence h2');
-  const canvas = document.querySelector('#absence canvas.gl-canvas');
   gsap.set(h2, { autoAlpha: 0 });
 
   document.fonts.ready.then(() => {
@@ -46,14 +45,17 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     });
   });
 
-  // Focus pull: foreground starts blurred, settles to mostly sharp. Created here (not in onSplit)
-  // so SplitText re-splits on resize cannot duplicate it.
-  if (canvas) {
-    gsap.fromTo(canvas, { '--focus': 0.1 }, {
-      '--focus': 0.3, duration: 2, ease: 'site',
-      scrollTrigger: { trigger: h2, start: 'top 85%' },
-    });
-  }
+});
+// Loop videos play only while visible. Reduced motion or data saver keeps the poster.
+gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+  if (navigator.connection?.saveData) return;
+  const vids = document.querySelectorAll('video[data-loop]');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) =>
+      isIntersecting ? target.play().catch(() => { }) : target.pause());
+  }, { rootMargin: '200px' });
+  vids.forEach((v) => { v.preload = 'auto'; io.observe(v); });
+  return () => { io.disconnect(); vids.forEach((v) => v.pause()); };
 });
 
 // Tier 2 beats only (3 pinned turn, 4 sticky brotherhood).
@@ -65,7 +67,8 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference) and (min-width: 7
     const items = gsap.utils.toArray('li', list);
     const line = turn.querySelector('.turn-line');
     const n = items.length;
-    const glCanvas = turn.querySelector('.gl-canvas');
+    const video = turn.querySelector('video');
+    if (video) { video.preload = 'auto'; video.load(); }
 
     // Overlay the years in one grid cell; one visible at a time.
     gsap.set(list, { display: 'grid' });
@@ -76,7 +79,9 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference) and (min-width: 7
       defaults: { ease: 'site' },
       scrollTrigger: {
         trigger: turn, start: 'top top', end: `+=${n * 100}%`, pin: true, scrub: true,
-        onUpdate: (self) => glCanvas?.style.setProperty('--p', self.progress), // drives the 3D camera
+        onUpdate: (self) => {
+          if (video?.readyState >= 1) video.currentTime = self.progress * video.duration;
+        },
       },
     });
 

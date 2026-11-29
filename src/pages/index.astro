@@ -3,19 +3,46 @@ import Layout from "../layouts/Layout.astro";
 import { ArrowDown, Link } from "@lucide/astro";
 
 const years = [
-  { year: "1991", text: "Estonia regains independence. The monastery remains on the Russian side of the border." },
-  { year: "2024", text: "The new Bishop of Haapsalu, a monk of Mount Athos, expresses his wish to establish a men's monastery." },
+  {
+    year: "1991",
+    text: "Estonia regains independence. The monastery remains on the Russian side of the border.",
+  },
+  {
+    year: "2024",
+    text: "The new Bishop of Haapsalu, a monk of Mount Athos, expresses his wish to establish a men's monastery.",
+  },
   { year: "2025", text: "Kirikla Monastery is founded." },
-  { year: "2026", text: "A home is given to the brotherhood, forty kilometres from Tallinn." },
+  {
+    year: "2026",
+    text: "A home is given to the brotherhood, forty kilometres from Tallinn.",
+  },
 ];
 
 const panels = [
-  { title: "Prayer", src: "/beat4a-icons-candles.webp", alt: "Candles lit before icons", w: 1000, h: 1500,
-    text: "Both communal and private, practiced in one's own cell and in the earliest hours of morning, when night is considered the best time to seek God." },
-  { title: "Work", src: "/beat4b-hands-candle.webp", alt: "Hands dipping candle wicks", w: 1000, h: 1500,
-    text: "Sustains the monastery and teaches the meaning of effort, from cleaning, kitchen, and garden work to icon painting and construction." },
-  { title: "Rest", src: "/beat4c-dawn-misty.webp", alt: "Sunrise over a misty lake", w: 1500, h: 1000,
-    text: "Deliberately scarce. Monks rise at dawn, choosing prayer over comfort." },
+  {
+    title: "Prayer",
+    src: "/beat4a-icons-candles.webp",
+    alt: "Candles lit before icons",
+    w: 1000,
+    h: 1500,
+    text: "Both communal and private, practiced in one's own cell and in the earliest hours of morning, when night is considered the best time to seek God.",
+  },
+  {
+    title: "Work",
+    src: "/beat4b-hands-candle.webp",
+    alt: "Hands dipping candle wicks",
+    w: 1000,
+    h: 1500,
+    text: "Sustains the monastery and teaches the meaning of effort, from cleaning, kitchen, and garden work to icon painting and construction.",
+  },
+  {
+    title: "Rest",
+    src: "/beat4c-dawn-misty.webp",
+    alt: "Sunrise over a misty lake",
+    w: 1500,
+    h: 1000,
+    text: "Deliberately scarce. Monks rise at dawn, choosing prayer over comfort.",
+  },
 ];
 ---
 
@@ -23,14 +50,41 @@ const panels = [
   <!-- Beat 1 — Arrival -->
   <header class="scene hero">
     <picture>
-      <source srcset="/banner-2700.avif" media="(min-width: 1200px)" type="image/avif" />
-      <img src="/banner-887.avif" alt="" class="scene-bg grade hero-bg" width="2700" height="1157" fetchpriority="high" decoding="async" />
+      <source
+        srcset="/banner-2700.avif"
+        media="(min-width: 1200px)"
+        type="image/avif"
+      />
+      <img
+        src="/banner-887.avif"
+        alt=""
+        class="scene-bg grade hero-bg"
+        width="2700"
+        height="1157"
+        fetchpriority="high"
+        decoding="async"
+      />
     </picture>
-    <canvas class="scene-bg grade gl-canvas" data-scene="parallax" data-fx="dust" data-margin="1.15" data-depth="/depth/banner-2700.png" data-strength="0.25" data-move="0.1" data-dolly="0.25" aria-hidden="true"></canvas>
+    <canvas
+      class="scene-bg grade gl-canvas"
+      data-scene="parallax"
+      data-fx="dust"
+      data-margin="1.15"
+      data-depth="/depth/banner-2700.png"
+      data-strength="0.25"
+      data-move="0.1"
+      data-dolly="0.25"
+      aria-hidden="true"
+    ></canvas>
     <div class="container-wide px-3 px-lg-5 pb-5">
       <h1>Kirikla Klooster</h1>
-      <p class="lead max-w-prose mt-4">The only Orthodox men's monastery in Estonia.</p>
-      <a href="#absence" class="label d-inline-flex align-items-center gap-2 text-reset text-decoration-none mt-4">
+      <p class="lead max-w-prose mt-4">
+        The only Orthodox men's monastery in Estonia.
+      </p>
+      <a
+        href="#absence"
+        class="label d-inline-flex align-items-center gap-2 text-reset text-decoration-none mt-4"
+      >
         <span class="rule"></span>Scroll <ArrowDown size={16} />
       </a>
     </div>
@@ -39,19 +93,40 @@ const panels = [
   <main id="main-content">
     <!-- Beat 2 — Absence -->
     <section id="absence" class="scene bg-dark">
-      <img src="/beat2-forest-mist.webp" alt="" class="scene-bg grade pan" width="1800" height="1200" loading="lazy" decoding="async" />
-      <canvas class="scene-bg grade gl-canvas" data-scene="parallax" data-fx="focus mist" data-depth="/depth/beat2-forest-mist.webp" aria-hidden="true"></canvas>
+      <video
+        class="scene-bg grade"
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster="/beat2-forest-mist.webp"
+        data-loop
+        aria-hidden="true"
+        disablepictureinpicture
+      >
+        <source src="/beat2.mp4" type="video/mp4" />
+      </video>
       <div class="container-wide px-3 px-lg-5 pb-5">
         <h2 class="col-lg-7 offset-lg-1">
-          For a century, Estonia's monks had <em class="em-gold">no home</em> of their own.
+          For a century, Estonia's monks had <em class="em-gold">no home</em> of
+          their own.
         </h2>
       </div>
     </section>
 
     <!-- Beat 3 — Turn (pinned, Tier 2) -->
     <section id="turn" class="scene">
-      <img src="/beat3-monastery-chapel.webp" alt="" class="scene-bg grade" width="1800" height="1200" loading="lazy" decoding="async" />
-      <canvas class="scene-bg grade gl-canvas gl-instant" data-scene="parallax" data-fx="shafts" data-progress="pin" data-depth="/depth/beat3-monastery-chapel.webp" data-dolly="0.6" data-light="0.7,0.2" aria-hidden="true"></canvas>
+      <video
+        class="scene-bg grade"
+        muted
+        playsinline
+        preload="none"
+        poster="/beat3-monastery-chapel.webp"
+        aria-hidden="true"
+        disablepictureinpicture
+      >
+        <source src="/beat3.mp4" type="video/mp4" />
+      </video>
       <div class="turn-wash" aria-hidden="true"></div>
       <div class="container-wide px-3 px-lg-5 pb-5 position-relative">
         <h2 class="visually-hidden">From independence to the founding</h2>
@@ -59,7 +134,9 @@ const panels = [
         <ol class="turn-years list-unstyled m-0">
           {years.map((y) => (
             <li class="py-3">
-              <time class="display-1 text-primary d-block" datetime={y.year}>{y.year}</time>
+              <time class="display-1 text-primary d-block" datetime={y.year}>
+                {y.year}
+              </time>
               <p class="lead max-w-prose m-0">{y.text}</p>
             </li>
           ))}
@@ -79,7 +156,15 @@ const panels = [
             <div class="container-wide px-3 px-lg-5">
               <div class="row align-items-center g-5">
                 <div class="col-md-5">
-                  <img src={p.src} alt={p.alt} class="img-editorial" width={p.w} height={p.h} loading="lazy" decoding="async" />
+                  <img
+                    src={p.src}
+                    alt={p.alt}
+                    class="img-editorial"
+                    width={p.w}
+                    height={p.h}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
                 <div class="col-md-6 offset-md-1">
                   <h3 class="mb-3">{p.title}</h3>
@@ -94,13 +179,31 @@ const panels = [
 
     <!-- Beat 5 — Candle (signature moment) -->
     <section id="candle" class="scene scene-center bg-dark">
-      <img src="/beat5-candle-lit.webp" alt="" class="scene-bg grade" width="1000" height="1500" loading="lazy" decoding="async" />
-      <div class="candle-vignette" id="candle-vignette" aria-hidden="true"></div>
-      <canvas class="gl-canvas gl-candle" data-scene="candle" aria-hidden="true"></canvas>
+      <img
+        src="/beat5-candle-lit.webp"
+        alt=""
+        class="scene-bg grade"
+        width="1000"
+        height="1500"
+        loading="lazy"
+        decoding="async"
+      />
+      <div
+        class="candle-vignette"
+        id="candle-vignette"
+        aria-hidden="true"
+      ></div>
+      <canvas
+        class="gl-canvas gl-candle"
+        data-scene="candle"
+        aria-hidden="true"
+      ></canvas>
       <div class="container-wide px-3 px-lg-5 py-5 text-center position-relative">
         <h2 class="mb-4">Light a candle for the brotherhood.</h2>
         <div class="candle-game">
-          <p class="small mb-2" id="candle-prompt">Drag the candle onto the stand to light it</p>
+          <p class="small mb-2" id="candle-prompt">
+            Drag the candle onto the stand to light it
+          </p>
           <div class="candle-stage" aria-hidden="true">
             <div class="cs-stand">
               <div class="cs-holder"></div>
@@ -113,12 +216,24 @@ const panels = [
               <div class="cs-flame" id="cs-flame"></div>
               <div class="cs-glow" id="cs-glow"></div>
               <div class="cs-wick"></div>
-              <span class="cs-ember"></span><span class="cs-ember"></span><span class="cs-ember"></span>
-              <span class="cs-ember"></span><span class="cs-ember"></span><span class="cs-ember"></span>
+              <span class="cs-ember"></span>
+              <span class="cs-ember"></span>
+              <span class="cs-ember"></span>
+              <span class="cs-ember"></span>
+              <span class="cs-ember"></span>
+              <span class="cs-ember"></span>
             </div>
           </div>
-          <button type="button" id="candle-btn" class="btn btn-outline-light mt-3">Light the candle</button>
-          <p class="small d-none mt-3" id="candle-lit-msg" role="status">Your light burns for the brotherhood</p>
+          <button
+            type="button"
+            id="candle-btn"
+            class="btn btn-outline-light mt-3"
+          >
+            Light the candle
+          </button>
+          <p class="small d-none mt-3" id="candle-lit-msg" role="status">
+            Your light burns for the brotherhood
+          </p>
         </div>
       </div>
     </section>
@@ -128,7 +243,9 @@ const panels = [
       <div class="container-wide px-3 py-5">
         <h2 class="mb-3">Support the brotherhood.</h2>
         <p class="lead mb-5">Every gift builds the monastery.</p>
-        <button type="button" id="donate-btn" class="btn btn-dark py-3">Donate now</button>
+        <button type="button" id="donate-btn" class="btn btn-dark py-3">
+          Donate now
+        </button>
       </div>
     </section>
 
@@ -139,24 +256,81 @@ const panels = [
           <div class="col-lg-6">
             <h2 class="h3 mb-4">About the monastery</h2>
             <p class="drop-cap">
-              Kirikla Monastery was founded in <strong>2025</strong> under the guidance of Bishop Damaskinos of Haapsalu, a member of the brotherhood of Xenophontos Monastery on Mount Athos. The monastery is home to a small brotherhood of monks who have dedicated their lives to prayer and service to God. Visitors, pilgrims, and friends of the monastery are always welcome.
+              Kirikla Monastery was founded in <strong>2025</strong> under the
+              guidance of Bishop Damaskinos of Haapsalu, a member of the
+              brotherhood of Xenophontos Monastery on Mount Athos. The monastery
+              is home to a small brotherhood of monks who have dedicated their
+              lives to prayer and service to God. Visitors, pilgrims, and
+              friends of the monastery are always welcome.
             </p>
             <h3 class="h5 mt-5 mb-3">Our history</h3>
-            <p>For centuries, the Petseri (Pskov-Pechory) Monastery served as the spiritual center of Estonia's Orthodox Christians. After independence, the monastery remained on the Russian side of the border, and monastic life within the Estonian Orthodox Church came to an end.</p>
-            <p>In 2024, Hieromonk Damaskinos, a member of the brotherhood of Xenophontos Monastery on Mount Athos, was elected Bishop of Haapsalu, bringing with him a deep wish to establish a men's monastery and carry the spiritual tradition of Mount Athos to Estonia.</p>
-            <p>In 2026, entrepreneur Urmas Sõõrumaa's generosity gave the brotherhood a home: a property in Kirikla, Harju County, <strong>40</strong> kilometres from Tallinn. Until construction is complete, the brotherhood lives temporarily at the nearby Üiso Farm, which now houses the monastery chapel and living quarters.</p>
-            <p>In 2025, the first monk of the brotherhood, Father Paisios, was tonsured, ordained to the diaconate in 2026. A second brother has since joined as a novice.</p>
-            <p><em>We pray that God will bless the growth of this young brotherhood and bring the monastery to completion.</em></p>
+            <p>
+              For centuries, the Petseri (Pskov-Pechory) Monastery served as the
+              spiritual center of Estonia's Orthodox Christians. After
+              independence, the monastery remained on the Russian side of the
+              border, and monastic life within the Estonian Orthodox Church came
+              to an end.
+            </p>
+            <p>
+              In 2024, Hieromonk Damaskinos, a member of the brotherhood of
+              Xenophontos Monastery on Mount Athos, was elected Bishop of
+              Haapsalu, bringing with him a deep wish to establish a men's
+              monastery and carry the spiritual tradition of Mount Athos to
+              Estonia.
+            </p>
+            <p>
+              In 2026, entrepreneur Urmas Sõõrumaa's generosity gave the
+              brotherhood a home: a property in Kirikla, Harju County,{" "}
+              <strong>40</strong> kilometres from Tallinn. Until construction is
+              complete, the brotherhood lives temporarily at the nearby Üiso
+              Farm, which now houses the monastery chapel and living quarters.
+            </p>
+            <p>
+              In 2025, the first monk of the brotherhood, Father Paisios, was
+              tonsured, ordained to the diaconate in 2026. A second brother has
+              since joined as a novice.
+            </p>
+            <p>
+              <em>
+                We pray that God will bless the growth of this young brotherhood
+                and bring the monastery to completion.
+              </em>
+            </p>
           </div>
           <div class="col-lg-6">
             <h3 class="h5 mb-3">Life at the monastery</h3>
-            <p>In a monastery, the day is divided into three parts: prayer, work, and rest. Kirikla Monastery is coenobitic, a communal life where no one holds private property, and the monastery provides for all. The brotherhood is like a family: bound by mutual love, obedience, and a shared calling that traces its roots to Mount Athos.</p>
+            <p>
+              In a monastery, the day is divided into three parts: prayer, work,
+              and rest. Kirikla Monastery is coenobitic, a communal life where
+              no one holds private property, and the monastery provides for all.
+              The brotherhood is like a family: bound by mutual love, obedience,
+              and a shared calling that traces its roots to Mount Athos.
+            </p>
             <h3 class="h5 mt-5 mb-3">Visiting</h3>
-            <p>Monasteries are places of spiritual retreat. You are welcome to come and see the chapel, enjoy the surroundings, or simply rest for a while. The monastery does not yet have regular opening hours, but we are always glad to welcome visitors by prior arrangement.</p>
+            <p>
+              Monasteries are places of spiritual retreat. You are welcome to
+              come and see the chapel, enjoy the surroundings, or simply rest
+              for a while. The monastery does not yet have regular opening
+              hours, but we are always glad to welcome visitors by prior
+              arrangement.
+            </p>
             <h3 class="h5 mt-5 mb-3">Supporting the brotherhood</h3>
-            <p>Since the monks give up their possessions and dedicate their entire lives to serving God, donations are essential to covering the daily needs of the monastery. Kirikla Monastery also has major construction projects ahead that will require significant funds. We are grateful for every donation, whether large or small.</p>
-            <p class="border-top pt-3"><strong>Estonian bank details — beneficiary:</strong> Eesti Apostlik-Õigeusu Kiriku Püha Mäe Isade Püha Klooster Kiriklas</p>
-            <p class="border-top pt-3"><strong>For donors in the United States:</strong> donate through "Friends of Lintuvuori Co." (tax-exempt in the USA), supporting monastic life and Athonite spirituality in Finland and Estonia.</p>
+            <p>
+              Since the monks give up their possessions and dedicate their
+              entire lives to serving God, donations are essential to covering
+              the daily needs of the monastery. Kirikla Monastery also has major
+              construction projects ahead that will require significant funds.
+              We are grateful for every donation, whether large or small.
+            </p>
+            <p class="border-top pt-3">
+              <strong>Estonian bank details — beneficiary:</strong> Eesti
+              Apostlik-Õigeusu Kiriku Püha Mäe Isade Püha Klooster Kiriklas
+            </p>
+            <p class="border-top pt-3">
+              <strong>For donors in the United States:</strong> donate through
+              "Friends of Lintuvuori Co." (tax-exempt in the USA), supporting
+              monastic life and Athonite spirituality in Finland and Estonia.
+            </p>
           </div>
         </div>
       </div>
@@ -164,17 +338,26 @@ const panels = [
   </main>
 
   <dialog id="donate-dialog" class="p-4 text-center">
-    <p class="mb-3">Thank you for your support. This is a demo, no real transaction was made.</p>
-    <button type="button" class="btn btn-primary" data-close-dialog>Close</button>
+    <p class="mb-3">
+      Thank you for your support. This is a demo, no real transaction was made.
+    </p>
+    <button type="button" class="btn btn-primary" data-close-dialog>
+      Close
+    </button>
   </dialog>
 
   <footer class="bg-dark py-5 border-top">
     <div class="container-wide px-3 px-lg-5 py-4">
       <h2 class="h4 mb-3">Kirikla Monastery</h2>
       <address class="small fst-normal opacity-75 mb-3">
-        Eesti Apostlik-Õigeusu Kiriku Püha Mäe Isade Püha Klooster Kiriklas<br />Estonia
+        Eesti Apostlik-Õigeusu Kiriku Püha Mäe Isade Püha Klooster Kiriklas
+        <br />
+        Estonia
       </address>
-      <a href="https://www.facebook.com/profile.php?id=61585727948362" class="text-decoration-none small d-inline-flex align-items-center gap-2 text-muted">
+      <a
+        href="https://www.facebook.com/profile.php?id=61585727948362"
+        class="text-decoration-none small d-inline-flex align-items-center gap-2 text-muted"
+      >
         <Link size={16} /> Follow Kirikla Monastery on Facebook
       </a>
     </div>
