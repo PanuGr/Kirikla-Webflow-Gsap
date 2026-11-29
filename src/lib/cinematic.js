@@ -30,6 +30,7 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
 // Beat 2 — headline words rise as the beat enters.
 gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   const h2 = document.querySelector('#absence h2');
+  const canvas = document.querySelector('#absence canvas.gl-canvas');
   gsap.set(h2, { autoAlpha: 0 });
 
   document.fonts.ready.then(() => {
@@ -44,6 +45,15 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
         }),
     });
   });
+
+  // Focus pull: foreground starts blurred, settles to mostly sharp. Created here (not in onSplit)
+  // so SplitText re-splits on resize cannot duplicate it.
+  if (canvas) {
+    gsap.fromTo(canvas, { '--focus': 0.1 }, {
+      '--focus': 0.3, duration: 2, ease: 'site',
+      scrollTrigger: { trigger: h2, start: 'top 85%' },
+    });
+  }
 });
 
 // Tier 2 beats only (3 pinned turn, 4 sticky brotherhood).
@@ -55,6 +65,7 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference) and (min-width: 7
     const items = gsap.utils.toArray('li', list);
     const line = turn.querySelector('.turn-line');
     const n = items.length;
+    const glCanvas = turn.querySelector('.gl-canvas');
 
     // Overlay the years in one grid cell; one visible at a time.
     gsap.set(list, { display: 'grid' });
@@ -63,7 +74,10 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference) and (min-width: 7
 
     const tl = gsap.timeline({
       defaults: { ease: 'site' },
-      scrollTrigger: { trigger: turn, start: 'top top', end: `+=${n * 100}%`, pin: true, scrub: true },
+      scrollTrigger: {
+        trigger: turn, start: 'top top', end: `+=${n * 100}%`, pin: true, scrub: true,
+        onUpdate: (self) => glCanvas?.style.setProperty('--p', self.progress), // drives the 3D camera
+      },
     });
 
     tl.to(line, { scaleX: 1, duration: n, ease: 'none' }, 0)

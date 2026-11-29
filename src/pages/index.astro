@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { Link } from "@lucide/astro";
+import { ArrowDown, Link } from "@lucide/astro";
 
 const years = [
   { year: "1991", text: "Estonia regains independence. The monastery remains on the Russian side of the border." },
@@ -10,11 +10,11 @@ const years = [
 ];
 
 const panels = [
-  { title: "Prayer", src: "/beat4a-icons-candles.jpg", alt: "Candles lit before icons", w: 1000, h: 1500,
+  { title: "Prayer", src: "/beat4a-icons-candles.webp", alt: "Candles lit before icons", w: 1000, h: 1500,
     text: "Both communal and private, practiced in one's own cell and in the earliest hours of morning, when night is considered the best time to seek God." },
-  { title: "Work", src: "/beat4b-hands-candle.jpg", alt: "Hands dipping candle wicks", w: 1000, h: 1500,
+  { title: "Work", src: "/beat4b-hands-candle.webp", alt: "Hands dipping candle wicks", w: 1000, h: 1500,
     text: "Sustains the monastery and teaches the meaning of effort, from cleaning, kitchen, and garden work to icon painting and construction." },
-  { title: "Rest", src: "/beat4c-dawn-misty.jpg", alt: "Sunrise over a misty lake", w: 1500, h: 1000,
+  { title: "Rest", src: "/beat4c-dawn-misty.webp", alt: "Sunrise over a misty lake", w: 1500, h: 1000,
     text: "Deliberately scarce. Monks rise at dawn, choosing prayer over comfort." },
 ];
 ---
@@ -26,16 +26,21 @@ const panels = [
       <source srcset="/banner-2700.avif" media="(min-width: 1200px)" type="image/avif" />
       <img src="/banner-887.avif" alt="" class="scene-bg grade hero-bg" width="2700" height="1157" fetchpriority="high" decoding="async" />
     </picture>
+    <canvas class="scene-bg grade gl-canvas" data-scene="parallax" data-fx="dust" data-margin="1.15" data-depth="/depth/banner-2700.png" data-strength="0.25" data-move="0.1" data-dolly="0.25" aria-hidden="true"></canvas>
     <div class="container-wide px-3 px-lg-5 pb-5">
       <h1>Kirikla Klooster</h1>
       <p class="lead max-w-prose mt-4">The only Orthodox men's monastery in Estonia.</p>
+      <a href="#absence" class="label d-inline-flex align-items-center gap-2 text-reset text-decoration-none mt-4">
+        <span class="rule"></span>Scroll <ArrowDown size={16} />
+      </a>
     </div>
   </header>
 
   <main id="main-content">
     <!-- Beat 2 — Absence -->
     <section id="absence" class="scene bg-dark">
-      <img src="/beat2-forest-mist.jpg" alt="" class="scene-bg grade pan" width="1800" height="1200" loading="lazy" decoding="async" />
+      <img src="/beat2-forest-mist.webp" alt="" class="scene-bg grade pan" width="1800" height="1200" loading="lazy" decoding="async" />
+      <canvas class="scene-bg grade gl-canvas" data-scene="parallax" data-fx="focus mist" data-depth="/depth/beat2-forest-mist.webp" aria-hidden="true"></canvas>
       <div class="container-wide px-3 px-lg-5 pb-5">
         <h2 class="col-lg-7 offset-lg-1">
           For a century, Estonia's monks had <em class="em-gold">no home</em> of their own.
@@ -45,7 +50,8 @@ const panels = [
 
     <!-- Beat 3 — Turn (pinned, Tier 2) -->
     <section id="turn" class="scene">
-      <img src="/beat3-monastery-chapel.jpg" alt="" class="scene-bg grade" width="1800" height="1200" loading="lazy" decoding="async" />
+      <img src="/beat3-monastery-chapel.webp" alt="" class="scene-bg grade" width="1800" height="1200" loading="lazy" decoding="async" />
+      <canvas class="scene-bg grade gl-canvas gl-instant" data-scene="parallax" data-fx="shafts" data-progress="pin" data-depth="/depth/beat3-monastery-chapel.webp" data-dolly="0.6" data-light="0.7,0.2" aria-hidden="true"></canvas>
       <div class="turn-wash" aria-hidden="true"></div>
       <div class="container-wide px-3 px-lg-5 pb-5 position-relative">
         <h2 class="visually-hidden">From independence to the founding</h2>
@@ -88,8 +94,9 @@ const panels = [
 
     <!-- Beat 5 — Candle (signature moment) -->
     <section id="candle" class="scene scene-center bg-dark">
-      <img src="/beat5-candle-lit.jpg" alt="" class="scene-bg grade" width="1000" height="1500" loading="lazy" decoding="async" />
+      <img src="/beat5-candle-lit.webp" alt="" class="scene-bg grade" width="1000" height="1500" loading="lazy" decoding="async" />
       <div class="candle-vignette" id="candle-vignette" aria-hidden="true"></div>
+      <canvas class="gl-canvas gl-candle" data-scene="candle" aria-hidden="true"></canvas>
       <div class="container-wide px-3 px-lg-5 py-5 text-center position-relative">
         <h2 class="mb-4">Light a candle for the brotherhood.</h2>
         <div class="candle-game">
