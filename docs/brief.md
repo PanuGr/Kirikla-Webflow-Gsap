@@ -1,60 +1,49 @@
-# Cinematic Page Brief & State Transfer: Kirikla Klooster
+# Cinematic Page Brief & State Transfer: Kirikla Monastery
 
 ## 1. Current Status
-
 | Metric | Value |
 | --- | --- |
-| **Last Completed Phase** | Phase 6 — Build (Tier 3: GL parallax + 3D candle) |
-| **Current Project Mode** | Tier 3 built, verified in the browser, then a visibility fix pass (pointer parallax, candle normals/lighting, no photo behind the candle) |
-| **Last Active Model** | Claude Sonnet 5.5 / DeepSeek V4.1 Flash |
-| **Phase 7 Gates** | `npm run check` 0 errors / 0 warnings; `npm run build` passes (single >500 kB chunk warning from three.js). |
+| **Last Completed Phase** | Phase 7 — Gates (automated checks green; manual device checks open) |
+| **Current Project Mode** | Build → Review |
+| **Last Active Model** | DeepSeek V4.1 Flash Free |
 
 ---
 
 ## 2. Immutable Decisions Made
-
-- **Target Audience:** Orthodox faithful in Estonia and beyond
-- **Primary Goal (MWA):** Donate (single CTA)
-- **Core Visual Style:** Luxury Editorial preset (A2), adapted for dark monastic theme — navy/cream/gold, Playfair Display + Inter, zero radius, paper grain, gridlines
+*(List definitive choices that the incoming model must NOT change or re-ask)*
+- **Target Audience:** Orthodox pilgrims and visitors
+- **Primary Goal:** Guide pilgrims and visitors through Kirikla Monastery's living story into supporting the brotherhood
+- **Core Visual Style:** Preset A2 — Luxury Editorial (adapted for dark monastic palette: `#0F1B2E` navy, `#F4EDE0` cream, `#D4AF37` gold accents, Playfair Display + Inter, `0` radius, slow motion)
 - **Emotion:** Reverence
-- **Tier:** 3 — three.js + GSAP (changed from 2 on user request; Tier 2 features stay)
-- **Weight policy:** no page-weight budget on this page (Lean Web / 512KB Club do not apply); manage weight by loading strategy only
-- **Signature Moment:** the candle (one only; depth-parallax scenes are atmosphere)
-- **Scene Count:** 6 beats
-- **Organic Search:** No — showcase only, thin content accepted; supporting text kept anyway
-- **Existing Copy:** Mapped to beats in `docs/copy-cinematic.md`; beat 3 is a 1991/2024/2025/2026 timeline
-- **Assets:** Repo hero banner + 6 graded Unsplash stills in `public/` (converted to resized WebP by user); depth maps made by user (Depth Anything, 8-bit) in `public/depth/`; candle is procedural; no glTF
-- **Skill:** `cinematic-page` SKILL.md edited to lift Tier 3 scope limits (copy in user's hands to install)
+- **Most-Wanted-Action (MWA):** Donate / Support the Brotherhood
+- **Tier:** Tier 4 — Canvas UI (`W-03` `clouds`) + GSAP + CSS. No three.js.
+- **Signature Moment:** Beat 5 — The Candle. One CSS/DOM candle (`src/lib/candle.js`): drag it onto the stand (or press the button) and it stays lit. Proof line: *two brothers, one lit candle, 40 km from Tallinn.*
+- **Existing Copy Source:** `docs/copy-cinematic.md` and `#about` in `src/pages/index.astro` (verified against `https://kirikla.webflow.io/`)
+- **Organic Search:** Yes — the full unused copy stays in `#about` below the final beat as plain, unanimated HTML
+- **Asset Policy:** All stills, depth maps and videos in `public/` are used as supplied (`VMC: declined by user`). No asset may be swapped or generated without a new Phase 5 gate.
+- **2026-12-04 — `W-04` `peel` dropped:** it only renders behind Chromium's experimental html-in-canvas API and has no scroll-progress API, so it cannot drive a scroll-based Beat 2→3 transition. Beat 3 keeps the `G-01` pinned turn. `src/components/peel.ts` stays on disk, unused.
+- **2026-12-04 — 3D candle removed:** `candle3d.js` duplicated the DOM candle's flame/ember logic and needed a hidden drag proxy. One implementation now: the CSS/DOM candle. Today's tier note above supersedes the earlier "Tier 4 + three.js" line.
 
 ---
 
 ## 3. Current File Registry & Manifest
-
-- [x] `docs/design.md` — **Updated for Tier 3**
-- [x] `docs/copy-cinematic.md` — **Updated** (built behavior + T3 layer + supporting text)
-- [x] `docs/motion-accessibility-review.md` — **Updated** (Tier 3 checks added)
-- [x] `src/styles/_variables.scss`, `_base.scss`, `_buttons.scss`, `_animations.scss`, `_hero.scss`, `index.scss` — **Built**
-- [x] `src/pages/index.astro` — **Built**
-- [x] `src/layouts/Layout.astro` — **Built**
-- [x] `src/lib/cinematic.js` — **Built** (beats 1–4)
-- [x] `src/lib/candle.js` — **Built** (DOM candle; to become fallback + drag proxy)
-- [x] `astro.config.mjs` — **Built**
-- [x] `src/lib/gl/shared.js` — **Built**
-- [x] `src/lib/gl/parallax.js` — **Built** (scroll progress + pointer offset)
-- [x] `src/lib/gl/candle3d.js` — **Built** (bottom-up lathe, key light, point-light ignition)
-- [x] `src/lib/gl/index.js` — **Built** (IntersectionObserver + dynamic import)
-- [x] `three` in `package.json` — **Installed**
-- Removed: `reveal.js`, `parallax.js`, `tilt3d.js`, `public/circle-*.svg`; beat 5 no longer uses a photo
-- Open: `public/beat5-candle-lit.webp` and its depth map are now unused (kept as source assets)
+*(Tracks what has actually been written to disk so far)*
+- [x] `docs/brief.md` — Built
+- [x] `docs/copy-cinematic.md` — Built (storyboard, copy, reduced-motion variant, touch table, supporting text)
+- [x] `docs/design.md` — Built (tokens, Canvas UI scene, assets with real names/dimensions, file map)
+- [x] `docs/motion-accessibility-review.md` — Built (what was verified, what is still manual)
+- [x] `src/pages/index.astro` — Built (6 beats + supporting text)
+- [x] `src/lib/cinematic.js` — Built (GSAP beats + clouds mount)
+- [x] `src/lib/candle.js` — Built (the only candle)
+- [x] `src/components/clouds.ts` — Built (`W-03`)
+- [x] `src/styles/index.scss`, `_hero.scss` — Built
+- [ ] `src/components/peel.ts` — Unused (`W-04`, dropped)
+- [ ] `src/lib/gl/*` — Removed (parallax, shared, index, candle3d)
+- [ ] Manual device/browser checks — Pending (see review doc)
 
 ---
 
-## 4. Open Items
-
-- Phase 7 gates re-run after Tier 3 build.
-
----
-
-## Summary
-
-Six beats: Arrival → Absence → Turn (pinned years) → Brotherhood (sticky cross-fade) → Candle (signature drag) → Ask (single donate CTA). Tier 2 is built. Next: Tier 3 WebGL: depth-parallax on beats 2–3 (user-made Depth Anything maps) and beat 5 (lit procedural 3D candle), each with a DOM fallback.
+## 4. Immediate Next Steps for the Incoming Model
+1. Run the manual checks left in `docs/motion-accessibility-review.md` on a real mid-range phone (touch drag, 200% zoom, reduced motion toggled while open).
+2. If the DevTools issue "Lazy-loaded images should have explicit dimensions" matters, resolve it in `src/styles/index.scss` (`.img-editorial` `max-height` + `height:auto`); every `<img>` already carries `width`/`height`.
+3. Decide whether to delete `src/components/peel.ts` or keep it as archive; it is not imported anywhere.

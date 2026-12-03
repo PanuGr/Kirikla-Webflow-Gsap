@@ -113,3 +113,33 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference) and (min-width: 7
     });
   }
 });
+
+// Beat 4 — W-03 clouds: ambient mist behind the panels (Canvas UI, background layer).
+gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+  const mist = document.querySelector('canvas[data-clouds]');
+  if (!mist || (navigator.hardwareConcurrency ?? 8) <= 2) return;
+
+  const io = new IntersectionObserver(([entry], obs) => {
+    if (!entry.isIntersecting) return;
+    obs.disconnect();
+    import('../components/clouds')
+      .then(({ createClouds }) => createClouds({ output: mist }, {
+        layer: 'background',
+        color: [0.059, 0.106, 0.18],
+        lightColor: [0.30, 0.37, 0.50],
+        shadeColor: [0.02, 0.04, 0.08],
+        opacity: 0.62,
+        speed: 0.14,
+        scale: 1.8,
+        cover: 0.32,
+        density: 1.6,
+        softness: 1,
+        direction: 200,
+        quality: matchMedia('(max-width: 767px)').matches ? 0.6 : 1,
+      }))
+      .catch((e) => console.warn('Cloud layer failed, static background stays.', e));
+  }, { rootMargin: '300px' });
+
+  io.observe(mist);
+  return () => io.disconnect();
+});

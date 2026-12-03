@@ -1,17 +1,15 @@
 # Copy — Cinematic Page: Kirikla Klooster
 
-## Storyboard (copy lines filled)
+## Storyboard (Tier 4 — copy lines filled)
 
-Tier 3. Motion column shows the built (Tier 2) behavior; **[T3]** marks the WebGL layer to add.
-
-| # | Beat | Intent | Media | Motion | Copy line | Exit |
+| # | Beat | Intent | Media | Motion (Catalog ID) | Copy line | Exit |
 |---|---|---|---|---|---|---|
-| 1 | Arrival | Hook + promise | Hero banner still, full-bleed | Banner fades in, scale 1.04→1.00 over 2.4 s. Headline letters rise in stagger (SplitText), intro line and scroll hint fade in after. | **Kirikla Klooster** — The only Orthodox men's monastery in Estonia. | Scroll hint |
-| 2 | Absence | Name the loss | Dark landscape still, deep grade | Headline words rise on entry (SplitText). Slow dolly + pan on the still (CSS view timeline, scale 1.05→1.15, ±2% x). **[T3]** depth-parallax: camera moves through the still using its depth map, light haze drifts. | For a century, Estonia's monks had *no home* of their own. | Hard cut to black |
-| 3 | Turn | The founding | Chapel still, gold light | **Pinned scene.** Four years step through one at a time with a short notice; gold line fills across the whole scrub; chapel still zooms 1.0→1.1; gold light wash arrives with 2026. **[T3]** camera pushes through the chapel's depth map during the pin. | 1991 → 2026 timeline (below) | Scroll out |
-| 4 | Brotherhood | Proof | Three stills: icons, hands at work, dawn | **Sticky scene.** Three panels cross-fade as you scroll; each image goes grayscale→color as its panel arrives. | Prayer. Work. Rest. Two brothers, and room for more. | Scroll out |
-| 5 | Candle | Signature moment | Candle stage over dark still | Drag candle onto stand (or press "Light the candle") → snaps → flame ignites, glow blooms, embers rise, section vignette darkens so the flame is the only light. **[T3]** 3D candle and stand, real point light on the stand, shader flame, particle embers. | Light a candle for the brotherhood. | Scroll out |
-| 6 | Ask | Release, one CTA | Plain navy | **None.** Hover feedback on the button only (gold slide). No 3D. | Support the brotherhood. Every gift builds the monastery. | End |
+| 1 | Arrival | Hook + promise | `banner-2700.avif` (portrait hero still) | `C-14` (scale 1.04→1.00 slow zoom) + `G-10` (`SplitText` letters) + `C-03` (grain + scrim). | **Kirikla Klooster** — The only Orthodox men's monastery in Estonia. | Scroll hint |
+| 2 | Absence | Name the loss | `beat2.mp4` (forest video; `beat2-forest-mist.webp` poster/fallback) | `C-15` (`muted loop playsinline` + `poster`) + `C-10` (fade-up headline). | For a century, Estonia's monks had *no home* of their own. | Hard cut to navy |
+| 3 | Turn | The founding | `beat3.mp4` (church video; `beat3-monastery-chapel.webp` poster/fallback) | `G-01` (pinned 4-year scrub + gold line fill + gold light wash) + `G-02` (scroll-scrubbed `beat3.mp4`). No Canvas UI on this beat. | 1991 → 2026 timeline (below) | Scroll out |
+| 4 | Brotherhood | Proof | Three `.webp` stills (`beat4a`, `beat4b`, `beat4c`) | `C-12` (sticky 3-panel cross-fade, grayscale→color scrubbed by timeline) + **`W-03` (`clouds`)** subtle ambient mist layer behind editorial frames. | Prayer. Work. Rest. Two brothers, and room for more. | Scroll out |
+| 5 | Candle | **Signature moment** | CSS/DOM candle (`.cs-*`) + `.scene-candle` light pool | `C-16`-style CSS candle + GSAP `Draggable` (`src/lib/candle.js`): gold stand, wax body, flame + glow, embers, vignette. One implementation, no canvas. | Light a candle for the brotherhood. | Scroll out |
+| 6 | Ask | Release, one CTA | Plain navy | **None.** `C-20` hover/focus feedback on the CTA button only (gold slide). No 3D, no Canvas UI. | Support the brotherhood. Every gift builds the monastery. | End |
 
 ### Beat 3 timeline copy
 
@@ -22,21 +20,41 @@ Tier 3. Motion column shows the built (Tier 2) behavior; **[T3]** marks the WebG
 | 2025 | Kirikla Monastery is founded. |
 | 2026 | A home is given to the brotherhood, forty kilometres from Tallinn. |
 
+---
+
 ## Signature Moment
 
-**The candle.** The visitor lights a candle themselves and it stays lit: the one physical act on the page, standing in for the donation that keeps two monks and a half-built monastery alive. Proof line: *two brothers, one lit candle, 40 km from Tallinn.* Tier 3 makes the light real: the flame lights the stand and the room goes dark around it. The depth-parallax scenes are atmosphere, not a second signature moment.
+**The candle.** The visitor lights a candle themselves and it stays lit: the one physical act on the page, standing in for the donation that keeps two monks and a half-built monastery alive. Proof line: *two brothers, one lit candle, 40 km from Tallinn.* One CSS/DOM candle (`src/lib/candle.js`): gold stand, wax body, flickering flame, embers and a vignette that darkens the room around it. The `W-03` clouds are atmosphere and pacing, not a second signature moment.
+
+---
 
 ## Reduced-Motion Variant
 
-No pinning, no scrub, no pan, **no WebGL**. Beat 1 shows banner and headline at rest. Beat 2 shows the still and full headline. Beat 3 becomes a stacked list of the four years with notices and the full gold line. Beat 4 becomes three stacked editorial stills with full text. Beat 5: the candle arrives already lit on the stand (DOM), vignette in place, message *Your light burns for the brotherhood*. Beat 6 unchanged. Still reads as a complete story.
+No pinning, no scrub, no pan, no clouds canvas. Beat 1 shows `banner-2700.avif` and headline at rest. Beat 2 shows `beat2-forest-mist.webp` (poster still) and full headline. Beat 3 becomes a stacked list of the four years with notices over `beat3-monastery-chapel.webp` and the full gold line. Beat 4 becomes three stacked editorial stills (`beat4a`, `beat4b`, `beat4c`) with full text. Beat 5: the candle arrives already lit on the stand, vignette in place, message *Your light burns for the brotherhood*. Beat 6 unchanged. Still reads as a complete story.
 
-## Mobile / Touch
+---
 
-Drag works via pointer events; a visible **"Light the candle"** button is the tap and keyboard path. Pinned and sticky scenes (beats 3 and 4) collapse to stacked full-width stills under 768 px. Beats 1, 2 and 5 animations still run on mobile. 3D scenes run at lower quality on mobile (DPR 1.5, fewer embers, smaller camera move) and bail out to the DOM version on low-power devices or when WebGL is missing. No hover-only reveals.
+## Mobile / Touch & Fallback Notes (Catalog 4.1.1)
+
+| ID | Beat | Touch behavior | Fallback (reduced motion / low-power / unsupported) |
+|---|---|---|---|
+| `C-03` | All | Static grain + scrim (`pointer-events: none`, `aria-hidden`). | Static gradient/scrim. |
+| `C-14` | 1 | Native scroll zoom. | Static `banner-2700.avif` at scale `1.00`. |
+| `G-10` | 1 | Same reveal on load; `aria-label` on parent. | Headline visible immediately at rest. |
+| `C-15` | 2 | `muted playsinline` native playback; poster shown immediately. | `beat2-forest-mist.webp` poster still. |
+| `C-10` | 2 | Native scroll trigger. | Visible by default. |
+| `G-01` | 3 | Under 768 px, pinned timeline collapses to stacked full-width blocks + `.webp` still. | Stacked 4-year list with full gold rule. |
+| `G-02` | 3 | `muted playsinline`; poster until the pinned timeline seeks. | `beat3-monastery-chapel.webp` poster + static text. |
+| `C-12` | 4 | Under 768 px, sticky panels collapse to stacked full-width editorial stills. | Three stacked stills in color/grayscale with full text. |
+| `W-03` (`clouds`) | 4 | Lower quality on mobile; never captures pointer events. | Reduced motion, low-power or no WebGL2 → canvas never mounts, navy background stays. |
+| `candle.js` | 5 | Pointer/touch drag + visible **"Light the candle"** tap/keyboard button; drag is the same on touch (no hover needed). | Reduced motion: candle arrives pre-lit, no flicker animation; JS off: prompt + button remain visible. |
+| `C-20` | 6 | `:active` press feedback; no hover-only info. | Standard button state; gold slide disabled on reduced motion. |
+
+---
 
 ## Supporting text
 
-Plain section below the story (`#about` in `index.astro`), no animation. Real HTML for indexing.
+Plain section below the story (`#about` in `src/pages/index.astro`), no animation. Real HTML for indexing.
 
 **About the monastery.** Kirikla Monastery was founded in 2025 under the guidance of Bishop Damaskinos of Haapsalu, a member of the brotherhood of Xenophontos Monastery on Mount Athos. The monastery is home to a small brotherhood of monks who have dedicated their lives to prayer and service to God. Visitors, pilgrims, and friends of the monastery are always welcome.
 

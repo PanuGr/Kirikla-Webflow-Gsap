@@ -39,7 +39,7 @@ function initCandleGame() {
   function ignite(animate) {
     if (lit) return;
     lit = true;
-    candle.dataset.lit = '1'; // read by the 3D scene
+    candle.dataset.lit = '1';
     draggable?.disable();
     btn.hidden = true;
     prompt.classList.add('d-none');

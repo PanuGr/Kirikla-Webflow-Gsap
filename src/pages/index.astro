@@ -24,7 +24,7 @@ const panels = [
     src: "/beat4a-icons-candles.webp",
     alt: "Candles lit before icons",
     w: 1000,
-    h: 1500,
+    h: 1498,
     text: "Both communal and private, practiced in one's own cell and in the earliest hours of morning, when night is considered the best time to seek God.",
   },
   {
@@ -40,7 +40,7 @@ const panels = [
     src: "/beat4c-dawn-misty.webp",
     alt: "Sunrise over a misty lake",
     w: 1500,
-    h: 1000,
+    h: 1125,
     text: "Deliberately scarce. Monks rise at dawn, choosing prayer over comfort.",
   },
 ];
@@ -59,23 +59,12 @@ const panels = [
         src="/banner-887.avif"
         alt=""
         class="scene-bg grade hero-bg"
-        width="2700"
-        height="1157"
+        width="887"
+        height="1289"
         fetchpriority="high"
         decoding="async"
       />
     </picture>
-    <canvas
-      class="scene-bg grade gl-canvas"
-      data-scene="parallax"
-      data-fx="dust"
-      data-margin="1.15"
-      data-depth="/depth/banner-2700.png"
-      data-strength="0.25"
-      data-move="0.1"
-      data-dolly="0.25"
-      aria-hidden="true"
-    ></canvas>
     <div class="container-wide px-3 px-lg-5 pb-5">
       <h1>Kirikla Klooster</h1>
       <p class="lead max-w-prose mt-4">
@@ -95,6 +84,8 @@ const panels = [
     <section id="absence" class="scene bg-dark">
       <video
         class="scene-bg grade"
+        width="640"
+        height="360"
         muted
         loop
         playsinline
@@ -118,6 +109,8 @@ const panels = [
     <section id="turn" class="scene">
       <video
         class="scene-bg grade"
+        width="640"
+        height="360"
         muted
         playsinline
         preload="none"
@@ -146,6 +139,7 @@ const panels = [
 
     <!-- Beat 4 — Brotherhood (sticky, Tier 2) -->
     <section id="brotherhood" class="border-top">
+      <canvas class="beat-clouds" data-clouds aria-hidden="true"></canvas>
       <div class="container-wide px-3 px-lg-5 pt-5 pb-4">
         <h2>Prayer. Work. Rest.</h2>
         <p class="lead">Two brothers, and room for more.</p>
@@ -193,11 +187,6 @@ const panels = [
         id="candle-vignette"
         aria-hidden="true"
       ></div>
-      <canvas
-        class="gl-canvas gl-candle"
-        data-scene="candle"
-        aria-hidden="true"
-      ></canvas>
       <div class="container-wide px-3 px-lg-5 py-5 text-center position-relative">
         <h2 class="mb-4">Light a candle for the brotherhood.</h2>
         <div class="candle-game">

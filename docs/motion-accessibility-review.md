@@ -8,25 +8,25 @@
 - Candle: DOM version with Draggable + Inertia, tap/keyboard button, arrives lit under reduced motion, embers and vignette on ignite. CTA pulse removed.
 - Custom cursor removed (gate: cursor never hidden or replaced).
 
-## Tier 3 additions (planned, not built)
-- Depth-parallax scenes (beats 2, 3) and 3D candle (beat 5) never initialize under `prefers-reduced-motion: reduce`.
-- Fallback DOM versions stay in the page and hide only after first GL frame.
-- Canvas `aria-hidden="true"`, `pointer-events: none`; drag input stays on DOM proxy.
-- Pause rendering offscreen; dispose everything on teardown.
-- Low-power / no-WebGL / shader failure → DOM version, no error visible to the visitor.
+## Tier 4 additions (built, 2026-12-04)
+- `W-03` clouds (Beat 4) mounts inside `gsap.matchMedia()` `(prefers-reduced-motion: no-preference)` with a `hardwareConcurrency > 2` guard; without WebGL2 `createClouds` returns null and the navy background stays. Canvas is `aria-hidden`, `pointer-events: none`, paused by the component offscreen.
+- Depth-parallax scenes and the 3D candle were removed: Beats 2–3 use video, Beat 5 is one CSS/DOM candle.
+- `W-04` peel dropped (needs Chromium html-in-canvas; no scroll-progress API). `src/components/peel.ts` is unused.
 - Beat 6: no canvas, no motion.
 
-## Verify manually before merge
-- [ ] `npm run check`
-- [ ] `npm run build` (PurgeCSS on)
+## Verified in this build
+- [x] `npm run check` — 0 errors
+- [x] `npm run build` (PurgeCSS on) — passes
+- [x] reduced motion on: no pins, no clouds mount, candle arrives pre-lit, page height drops from ~10700 to ~6400 px (full story still readable)
+- [x] production candle: draggable + button ignite, flame/embers/vignette, no console errors
+- [x] production Beat 4: clouds render behind panels, text crisp over the mist
+
+## Still verify manually
 - [ ] keyboard-only: skip link, candle button, donate button, dialog focus and Escape
-- [ ] reduced motion: static candle, no pins/reveals/looping motion, no canvas in DOM activity
 - [ ] toggle reduced motion while page is open
 - [ ] mobile viewport and touch drag/button
 - [ ] 200% zoom and narrow widths
 - [ ] JavaScript disabled: all story content visible
 - [ ] scroll back and forth through pin and panel beats
-- [ ] WebGL disabled in browser flags: fallback shows, no console errors
-- [ ] real mid-range phone: frame rate, heat, DPR cap, bail-out
-- [ ] resize and orientation change with canvases active
-- [ ] navigate away and back (view transitions): no leaked renderers
+- [ ] WebGL disabled in browser flags: plain background on Beat 4, no console errors
+- [ ] real mid-range phone: frame rate, heat
