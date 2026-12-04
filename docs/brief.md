@@ -37,8 +37,8 @@
 - [x] `src/lib/candle.js` — Built (the only candle)
 - [x] `src/components/clouds.ts` — Built (`W-03`)
 - [x] `src/styles/index.scss`, `_hero.scss` — Built
-- [ ] `src/components/peel.ts` — Unused (`W-04`, dropped)
-- [ ] `src/lib/gl/*` — Removed (parallax, shared, index, candle3d)
+- [x] `src/components/peel.ts` — Unused (`W-04`, dropped)
+- [x] `src/lib/gl/*` — Removed (parallax, shared, index, candle3d)
 - [ ] Manual device/browser checks — Pending (see review doc)
 
 ---
