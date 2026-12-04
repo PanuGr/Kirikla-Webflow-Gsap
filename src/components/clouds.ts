@@ -626,7 +626,7 @@ void main () {
   outColor = vec4(rgb, a);
 }`;
 
-export function supportsHtmlInCanvas(): boolean {
+function supportsHtmlInCanvas(): boolean {
   if (typeof document === "undefined" || isHtmlInCanvasBlocked()) return false;
   const probe = document.createElement("canvas") as PaintableCanvas;
   const ctx = probe.getContext("2d") as ElementImageContext | null;

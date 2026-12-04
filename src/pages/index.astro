@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { ArrowDown, Link } from "@lucide/astro";
+import { Link } from "@lucide/astro";
 
 const years = [
   {
@@ -21,7 +21,7 @@ const years = [
 const panels = [
   {
     title: "Prayer",
-    src: "/beat4a-icons-candles.webp",
+    src: "/beat4a-icons-candles.avif",
     alt: "Candles lit before icons",
     w: 1000,
     h: 1498,
@@ -29,7 +29,7 @@ const panels = [
   },
   {
     title: "Work",
-    src: "/beat4b-hands-candle.webp",
+    src: "/beat4b-hands-candle.avif",
     alt: "Hands dipping candle wicks",
     w: 1000,
     h: 1500,
@@ -37,7 +37,7 @@ const panels = [
   },
   {
     title: "Rest",
-    src: "/beat4c-dawn-misty.webp",
+    src: "/beat4c-dawn-misty.avif",
     alt: "Sunrise over a misty lake",
     w: 1500,
     h: 1125,
@@ -70,12 +70,6 @@ const panels = [
       <p class="lead max-w-prose mt-4">
         The only Orthodox men's monastery in Estonia.
       </p>
-      <a
-        href="#absence"
-        class="label d-inline-flex align-items-center gap-2 text-reset text-decoration-none mt-4"
-      >
-        <span class="rule"></span>Scroll <ArrowDown size={16} />
-      </a>
     </div>
   </header>
 
@@ -90,7 +84,7 @@ const panels = [
         loop
         playsinline
         preload="none"
-        poster="/beat2-forest-mist.webp"
+        poster="/beat2-forest-mist.avif"
         data-loop
         aria-hidden="true"
         disablepictureinpicture
@@ -114,7 +108,7 @@ const panels = [
         muted
         playsinline
         preload="none"
-        poster="/beat3-monastery-chapel.webp"
+        poster="/beat3-monastery-chapel.avif"
         aria-hidden="true"
         disablepictureinpicture
       >
@@ -174,7 +168,7 @@ const panels = [
     <!-- Beat 5 — Candle (signature moment) -->
     <section id="candle" class="scene scene-center bg-dark">
       <img
-        src="/beat5-candle-lit.webp"
+        src="/beat5-candle-lit.avif"
         alt=""
         class="scene-bg grade"
         width="1000"

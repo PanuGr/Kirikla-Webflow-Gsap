@@ -1,7 +1,6 @@
 ---
 import "../styles/index.scss";
 import { Font } from "astro:assets";
-import { ArrowUp } from "@lucide/astro";
 ---
 
 <html lang="en">
@@ -26,7 +25,6 @@ import { ArrowUp } from "@lucide/astro";
       sizes="16x16"
       href="/favicon/favicon-16x16.png"
     />
-    <link rel="manifest" href="/favicon/site.webmanifest" />
     <title>Kirikla Monastery</title>
     <meta
       name="description"
@@ -40,23 +38,8 @@ import { ArrowUp } from "@lucide/astro";
       Skip to main content
     </a>
     <div class="gridlines" aria-hidden="true"></div>
-    <a
-      href="#"
-      id="back-to-top"
-      class="btn btn-primary back-to-top"
-      aria-label="Back to top"
-    >
-      <ArrowUp size={20} />
-    </a>
     <slot />
     <script>
-      const buttonUp = document.querySelector<HTMLElement>("#back-to-top");
-      window.onscroll = () => {
-        // @ts-expect-error
-        buttonUp.style.visibility = window.scrollY > 600 ? "visible" : "hidden";
-      }; // @ts-expect-error
-      buttonUp.onclick = () => window.scrollTo(0, 0);
-
       const donateBtn = document.querySelector<HTMLElement>("#donate-btn");
       const donateDialog =
         document.querySelector<HTMLDialogElement>("#donate-dialog");
